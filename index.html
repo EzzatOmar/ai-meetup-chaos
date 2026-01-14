@@ -3,25 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello World</title>
-    <style>
-        body {
-            font-family: system-ui, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background: #f0f0f0;
-        }
-        #app {
-            font-size: 2rem;
-            color: #333;
-        }
-    </style>
+    <title>Brain Gym - Train Your Mind</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div id="app"></div>
+    <div id="app">
+        <!-- Landing View -->
+        <div id="landing-view" class="view">
+            <header class="header">
+                <h1 class="logo">Brain Gym</h1>
+                <p class="tagline">Train your brain, one game at a time</p>
+            </header>
+
+            <main class="game-grid">
+                <article class="game-card" data-game="memory">
+                    <div class="game-icon">🧠</div>
+                    <h2>Pattern Memory</h2>
+                    <p>Watch and repeat increasingly complex patterns</p>
+                </article>
+
+                <article class="game-card" data-game="reaction">
+                    <div class="game-icon">⚡</div>
+                    <h2>Reaction Test</h2>
+                    <p>Test your reflexes - how fast can you react?</p>
+                </article>
+            </main>
+        </div>
+
+        <!-- Memory Game View -->
+        <div id="memory-view" class="view hidden">
+            <header class="game-header">
+                <button class="back-btn" data-back>← Back</button>
+                <h1>Pattern Memory</h1>
+            </header>
+
+            <div class="game-container">
+                <div class="stats">
+                    <span>Level: <strong id="memory-level">1</strong></span>
+                </div>
+
+                <div class="memory-grid">
+                    <div id="panel-red" class="panel panel-red"></div>
+                    <div id="panel-blue" class="panel panel-blue"></div>
+                    <div id="panel-green" class="panel panel-green"></div>
+                    <div id="panel-yellow" class="panel panel-yellow"></div>
+                </div>
+
+                <p id="memory-message" class="message">Press Start to begin</p>
+                <button id="memory-start" class="btn btn-primary">Start Game</button>
+            </div>
+        </div>
+
+        <!-- Reaction Test View -->
+        <div id="reaction-view" class="view hidden">
+            <header class="game-header">
+                <button class="back-btn" data-back>← Back</button>
+                <h1>Reaction Test</h1>
+            </header>
+
+            <div class="game-container">
+                <div class="stats">
+                    <span>Best: <strong id="reaction-best">--</strong></span>
+                    <span>Attempts: <strong id="reaction-attempts">0</strong></span>
+                </div>
+
+                <div id="reaction-target" class="reaction-target idle">
+                    Click to Start
+                </div>
+
+                <p class="instructions">
+                    Wait for the box to turn green, then click as fast as you can!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="games/memory.js"></script>
+    <script src="games/reaction.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
