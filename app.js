@@ -1,1 +1,1 @@
-document.getElementById('app').textContent = 'Hello World!';
+document.getElementById('app').textContent = 'Hello Friends!';
